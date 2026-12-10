@@ -1,0 +1,6 @@
+build/
+dist/
+out/
+third_party/
+*.gguf
+.vs/

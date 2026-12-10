@@ -1,0 +1,3 @@
+#pragma once
+#define QE5_VERSION "@QE5_VERSION@"
+#define QE5_VERSION_RC @QE5_VERSION_RC@
