@@ -1,0 +1,30 @@
+name: Extraction
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP into main root
+        run: |
+          unzip -o Qe5I1-Windows-main.zip -d temp_extract
+          find temp_extract -type f -exec sh -c '
+            for file do
+              cp "$file" .
+            done
+          ' sh {} +
+          rm -rf temp_extract Qe5I1-Windows-main.zip
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract ZIP files into main root" || echo "No changes"
+          git push
